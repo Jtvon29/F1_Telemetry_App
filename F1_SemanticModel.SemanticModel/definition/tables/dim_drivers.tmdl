@@ -1,0 +1,83 @@
+/// Reference table of drivers and their attributes.
+table dim_drivers
+	lineageTag: f46e8646-0786-4cfc-91d7-0ccf5bd9c294
+	sourceLineageTag: [dbo].[dim_drivers]
+
+	/// Driver short name or label used across the model.
+	column Driver
+		dataType: string
+		lineageTag: ed829c48-2424-475d-ae8b-1495c441874d
+		sourceLineageTag: Driver
+		summarizeBy: none
+		sourceColumn: Driver
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Car number assigned to the driver.
+	column DriverNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: c309c2af-7034-4c35-a8f9-e3642d4e7170
+		sourceLineageTag: DriverNumber
+		summarizeBy: sum
+		sourceColumn: DriverNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver full name.
+	column FullName
+		dataType: string
+		lineageTag: 9f38e7ef-964f-40ff-8d64-4399a780aa72
+		sourceLineageTag: FullName
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver first name.
+	column FirstName
+		dataType: string
+		lineageTag: 0360e811-dd28-484d-b422-7aa31b3c76ad
+		sourceLineageTag: FirstName
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver last name.
+	column LastName
+		dataType: string
+		lineageTag: 1e85304d-7fa3-46dd-a61e-11cb19c482f1
+		sourceLineageTag: LastName
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver country ISO code.
+	column CountryCode
+		dataType: string
+		lineageTag: 85046398-9d4d-474d-8a3f-2332291fc52a
+		sourceLineageTag: CountryCode
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Team name associated with the driver.
+	column Team
+		dataType: string
+		lineageTag: dbe16199-a2ce-411f-a8f8-6fd03815cf3c
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_drivers = entity
+		mode: directLake
+		source
+			entityName: dim_drivers
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

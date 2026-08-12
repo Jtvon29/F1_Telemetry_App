@@ -1,0 +1,96 @@
+/// Race event calendar and event attributes.
+table dim_races
+	lineageTag: 2b28a51e-048b-498f-a5a6-30f9752e7ac4
+	sourceLineageTag: [dbo].[dim_races]
+
+	/// Race round number in the championship season.
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: b53d1bec-5fe8-4e24-b8c1-69309df9b315
+		sourceLineageTag: Round
+		summarizeBy: sum
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Host country for the Grand Prix event.
+	column Country
+		dataType: string
+		lineageTag: e918af56-914e-4c65-a474-7175b4ab422e
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	/// City or circuit location for the Grand Prix.
+	column Location
+		dataType: string
+		lineageTag: 9dc0fd6a-5c31-47ac-9715-95380af14325
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Official event name of the Grand Prix.
+	column OfficialName
+		dataType: string
+		lineageTag: c24ceb81-276f-4844-ab61-c6ce5fa4a2ce
+		sourceLineageTag: OfficialName
+		summarizeBy: none
+		sourceColumn: OfficialName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Common Grand Prix event name.
+	column GrandPrix
+		dataType: string
+		lineageTag: 2ce9054a-6b3f-4294-9901-37d40b812533
+		sourceLineageTag: GrandPrix
+		summarizeBy: none
+		sourceColumn: GrandPrix
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date and time when the race weekend starts.
+	column EventStart
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 36aa37ed-edb5-429e-8e92-cd57438dbe75
+		sourceLineageTag: EventStart
+		summarizeBy: none
+		sourceColumn: EventStart
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Scheduled date and time of the race.
+	column RaceDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: efe2739d-e646-4fd5-ba76-a78ca472caa8
+		sourceLineageTag: RaceDate
+		summarizeBy: none
+		sourceColumn: RaceDate
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Championship season year.
+	column Season
+		dataType: int64
+		formatString: 0
+		lineageTag: b6172eb8-a51f-4eba-a29e-dcd87a673862
+		sourceLineageTag: Season
+		summarizeBy: sum
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_races = entity
+		mode: directLake
+		source
+			entityName: dim_races
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

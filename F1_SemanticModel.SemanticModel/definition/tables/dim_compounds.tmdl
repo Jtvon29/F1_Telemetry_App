@@ -1,0 +1,44 @@
+/// Reference table of tyre compounds and attributes.
+table dim_compounds
+	lineageTag: f7b24d1b-74fb-4681-ba07-fbee494d2cf0
+	sourceLineageTag: [dbo].[dim_compounds]
+
+	/// Tyre compound name.
+	column Compound
+		dataType: string
+		lineageTag: 87c216a5-5048-44c7-8e90-44488c375aaa
+		sourceLineageTag: Compound
+		summarizeBy: none
+		sourceColumn: Compound
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sidewall color associated with the tyre compound.
+	column Color
+		dataType: string
+		lineageTag: 5bbf7041-6fd0-48f2-b8c0-0e0d50fad71f
+		sourceLineageTag: Color
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Relative performance factor associated with the compound.
+	column PaceFactor
+		dataType: double
+		lineageTag: cae7e713-895f-47a9-bea6-e05a1cfc94f4
+		sourceLineageTag: PaceFactor
+		summarizeBy: sum
+		sourceColumn: PaceFactor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_compounds = entity
+		mode: directLake
+		source
+			entityName: dim_compounds
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

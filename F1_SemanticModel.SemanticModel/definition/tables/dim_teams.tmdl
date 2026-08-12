@@ -1,0 +1,32 @@
+/// Reference table of teams and their attributes.
+table dim_teams
+	lineageTag: ee8528b6-f8d9-4fa2-b400-8d9b49a071db
+	sourceLineageTag: [dbo].[dim_teams]
+
+	/// Team name used across the model.
+	column Team
+		dataType: string
+		lineageTag: 0be79b2b-cc57-499f-977a-0168c40bcfad
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Primary brand or livery color associated with the team.
+	column BrandColor
+		dataType: string
+		lineageTag: 0e2c83ce-79e1-490b-b380-4a79a51106a8
+		sourceLineageTag: BrandColor
+		summarizeBy: none
+		sourceColumn: BrandColor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_teams = entity
+		mode: directLake
+		source
+			entityName: dim_teams
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

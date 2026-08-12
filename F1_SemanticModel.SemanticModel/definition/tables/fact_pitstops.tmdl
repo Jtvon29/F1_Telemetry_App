@@ -1,0 +1,98 @@
+/// Pit stop events per driver and race.
+table fact_pitstops
+	lineageTag: d1aa9b64-4ac7-4597-921d-4467948ff26a
+	sourceLineageTag: [dbo].[fact_pitstops]
+
+	/// Race round number in the championship season.
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: 84f99ba6-2ead-4daa-a57b-a6848be2946c
+		sourceLineageTag: Round
+		summarizeBy: sum
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grand Prix event name for this pit stop.
+	column GrandPrix
+		dataType: string
+		lineageTag: ddacd298-e7c8-478e-b8cb-b6cc78c87342
+		sourceLineageTag: GrandPrix
+		summarizeBy: none
+		sourceColumn: GrandPrix
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver short name or label for this pit stop.
+	column Driver
+		dataType: string
+		lineageTag: 766c5a78-653d-4823-bd6f-e46962d3c849
+		sourceLineageTag: Driver
+		summarizeBy: none
+		sourceColumn: Driver
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Car number assigned to the driver.
+	column DriverNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: a13d122b-079e-4e3d-9052-2523d96ec326
+		sourceLineageTag: DriverNumber
+		summarizeBy: sum
+		sourceColumn: DriverNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Team name for the driver at the time of the pit stop.
+	column Team
+		dataType: string
+		lineageTag: a2b65d0f-df4b-4682-ab60-9c8acb4e2e69
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Lap number on which the pit stop occurred.
+	column PitLap
+		dataType: double
+		lineageTag: 5978a70c-82fb-4b7d-bbf5-97e265bed6ec
+		sourceLineageTag: PitLap
+		summarizeBy: sum
+		sourceColumn: PitLap
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Pit stop duration in seconds.
+	column StopDurationSec
+		dataType: double
+		lineageTag: dda2dfb7-ae64-4e48-8001-e60e5c5c1f6f
+		sourceLineageTag: StopDurationSec
+		summarizeBy: sum
+		sourceColumn: StopDurationSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Tyre compound fitted at the end of the pit stop.
+	column NewCompound
+		dataType: string
+		lineageTag: c1502b88-4c15-45d6-82ac-a87b7acaf79c
+		sourceLineageTag: NewCompound
+		summarizeBy: none
+		sourceColumn: NewCompound
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_pitstops = entity
+		mode: directLake
+		source
+			entityName: fact_pitstops
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

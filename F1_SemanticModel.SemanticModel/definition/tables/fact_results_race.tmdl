@@ -1,0 +1,274 @@
+/// Race result classifications and timings per driver.
+table fact_results_race
+	lineageTag: 152e8569-b8d9-4437-864a-b13ea88c8133
+	sourceLineageTag: [dbo].[fact_results_race]
+
+	/// Car number assigned to the driver.
+	column DriverNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 93e5e754-9cdf-4ad8-acfe-c0656580d2d4
+		sourceLineageTag: DriverNumber
+		summarizeBy: sum
+		sourceColumn: DriverNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver name as displayed in broadcast graphics.
+	column BroadcastName
+		dataType: string
+		lineageTag: 42975975-2b6e-4c1d-a30c-40a027af463d
+		sourceLineageTag: BroadcastName
+		summarizeBy: none
+		sourceColumn: BroadcastName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver three-letter abbreviation.
+	column Abbreviation
+		dataType: string
+		lineageTag: 214d6422-8496-4a38-8bae-5b440ba6916b
+		sourceLineageTag: Abbreviation
+		summarizeBy: none
+		sourceColumn: Abbreviation
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Unique identifier for the driver from the timing system.
+	column DriverId
+		dataType: string
+		lineageTag: d6fac4ce-58bc-4f95-a316-a11a5d85ba16
+		sourceLineageTag: DriverId
+		summarizeBy: none
+		sourceColumn: DriverId
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Team name associated with the driver in this race.
+	column TeamName
+		dataType: string
+		lineageTag: e3131ddb-b90f-45aa-b76e-53fb1d3b1872
+		sourceLineageTag: TeamName
+		summarizeBy: none
+		sourceColumn: TeamName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Color code associated with the team for visualization.
+	column TeamColor
+		dataType: string
+		lineageTag: e03d7c76-0341-4cb0-a7dc-01d00ee0fa87
+		sourceLineageTag: TeamColor
+		summarizeBy: none
+		sourceColumn: TeamColor
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Unique identifier for the team from the timing system.
+	column TeamId
+		dataType: string
+		lineageTag: f9b54a5e-0a9b-4f20-9c6c-5aa2788bd877
+		sourceLineageTag: TeamId
+		summarizeBy: none
+		sourceColumn: TeamId
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver first name.
+	column FirstName
+		dataType: string
+		lineageTag: 7a92f055-aa8e-47a3-a40c-2ab0836ab281
+		sourceLineageTag: FirstName
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver last name.
+	column LastName
+		dataType: string
+		lineageTag: 3ed60936-b4e9-4947-8fa4-fc3a3267d817
+		sourceLineageTag: LastName
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver full name.
+	column FullName
+		dataType: string
+		lineageTag: f88b19cd-a9e6-4cd3-86ae-2149e970cf92
+		sourceLineageTag: FullName
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// URL for the driver headshot image.
+	column HeadshotUrl
+		dataType: string
+		lineageTag: fc042676-e8b5-41ff-b4eb-75341c59dfd6
+		sourceLineageTag: HeadshotUrl
+		summarizeBy: none
+		sourceColumn: HeadshotUrl
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver country ISO code.
+	column CountryCode
+		dataType: string
+		lineageTag: 7ff99f05-4ed7-47ab-a0dc-07425bc6257d
+		sourceLineageTag: CountryCode
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Official finishing position in the race.
+	column Position
+		dataType: double
+		lineageTag: be9379c9-bf9c-4982-9af1-4ed91f9ca82c
+		sourceLineageTag: Position
+		summarizeBy: sum
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Classified position after applying race classification rules.
+	column ClassifiedPosition
+		dataType: string
+		lineageTag: e3af6cd5-2dfa-4388-ac4a-78053a29ceaf
+		sourceLineageTag: ClassifiedPosition
+		summarizeBy: none
+		sourceColumn: ClassifiedPosition
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Starting grid position for the race.
+	column GridPosition
+		dataType: double
+		lineageTag: 28ca3196-0040-43ab-9335-a272c5ae5f0e
+		sourceLineageTag: GridPosition
+		summarizeBy: sum
+		sourceColumn: GridPosition
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Finishing status text, for example Finished or DNF.
+	column Status
+		dataType: string
+		lineageTag: daf29131-7a3e-49a9-b16c-9a5bf913d829
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Championship points awarded for this race result.
+	column Points
+		dataType: double
+		lineageTag: 7b2b2ca6-3fee-45ff-b3bc-48102dfa294e
+		sourceLineageTag: Points
+		summarizeBy: sum
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Number of laps completed by the driver.
+	column Laps
+		dataType: double
+		lineageTag: 56aa37e7-7369-4e3a-b40a-6e4fbf48a310
+		sourceLineageTag: Laps
+		summarizeBy: sum
+		sourceColumn: Laps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Race round number in the championship season.
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d5a5ae2-ff22-44c0-9d91-35bf55cea463
+		sourceLineageTag: Round
+		summarizeBy: sum
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grand Prix event name for this race.
+	column GrandPrix
+		dataType: string
+		lineageTag: bc7cdd3a-dd0d-449e-aaa4-a81322368d7a
+		sourceLineageTag: GrandPrix
+		summarizeBy: none
+		sourceColumn: GrandPrix
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Session type for this result, typically race.
+	column SessionType
+		dataType: string
+		lineageTag: e43a1e0c-b221-42ee-9582-3ec467b86f49
+		sourceLineageTag: SessionType
+		summarizeBy: none
+		sourceColumn: SessionType
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Q1 lap time in seconds as reported by timing, if available.
+	column Q1Sec
+		dataType: string
+		lineageTag: 9aa5a105-34ec-4ccd-b54f-5efc8dac567f
+		sourceLineageTag: Q1Sec
+		summarizeBy: none
+		sourceColumn: Q1Sec
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Q2 lap time in seconds as reported by timing, if available.
+	column Q2Sec
+		dataType: string
+		lineageTag: 10a5d07b-c1e6-4acd-83be-ddd243c72a5e
+		sourceLineageTag: Q2Sec
+		summarizeBy: none
+		sourceColumn: Q2Sec
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Q3 lap time in seconds as reported by timing, if available.
+	column Q3Sec
+		dataType: string
+		lineageTag: 51b1cfd4-ecff-4030-863c-dd57478a640e
+		sourceLineageTag: Q3Sec
+		summarizeBy: none
+		sourceColumn: Q3Sec
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Total race time in seconds or time gap for this driver.
+	column TimeSec
+		dataType: double
+		lineageTag: a3c9489e-8c9f-4cbc-929e-a73ef1d96815
+		sourceLineageTag: TimeSec
+		summarizeBy: sum
+		sourceColumn: TimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_results_race = entity
+		mode: directLake
+		source
+			entityName: fact_results_race
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

@@ -1,0 +1,297 @@
+/// Lap-level timing and tyre data per driver and session.
+table fact_laps
+	lineageTag: c0935a00-d038-4e23-a59f-21ffcc2f6378
+	sourceLineageTag: [dbo].[fact_laps]
+
+	/// Race round number in the championship season.
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: 112da24e-34f7-4bce-9b8a-2aaa52c3008f
+		sourceLineageTag: Round
+		summarizeBy: sum
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grand Prix event name for this session.
+	column GrandPrix
+		dataType: string
+		lineageTag: 8901cad7-b2a3-4b6b-a84a-9f7aaa97ad45
+		sourceLineageTag: GrandPrix
+		summarizeBy: none
+		sourceColumn: GrandPrix
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Session type (for example practice, qualifying, race).
+	column SessionType
+		dataType: string
+		lineageTag: af352163-9fd7-4332-91fd-b7b39a9c6095
+		sourceLineageTag: SessionType
+		summarizeBy: none
+		sourceColumn: SessionType
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver short name or label for this lap.
+	column Driver
+		dataType: string
+		lineageTag: 13d47389-ec3f-42c7-8c53-e96cd14eec47
+		sourceLineageTag: Driver
+		summarizeBy: none
+		sourceColumn: Driver
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Car number assigned to the driver.
+	column DriverNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 821d3560-ac8c-49b4-bdcc-8ded6a0cfdf1
+		sourceLineageTag: DriverNumber
+		summarizeBy: sum
+		sourceColumn: DriverNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Team name for the driver on this lap.
+	column Team
+		dataType: string
+		lineageTag: ccde81c1-ecab-4485-8d18-e5d1e134484c
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sequential lap number within the session.
+	column LapNumber
+		dataType: double
+		lineageTag: a3180e02-9b3d-4578-be0c-e3af1c69b96b
+		sourceLineageTag: LapNumber
+		summarizeBy: sum
+		sourceColumn: LapNumber
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Stint identifier for this tyre run during the session.
+	column Stint
+		dataType: double
+		lineageTag: 1b58869d-e9db-4a18-b0af-95adf989aef0
+		sourceLineageTag: Stint
+		summarizeBy: sum
+		sourceColumn: Stint
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Tyre compound used for this lap.
+	column Compound
+		dataType: string
+		lineageTag: 6fb46a39-d3bf-4a25-a0fe-58c443e8042e
+		sourceLineageTag: Compound
+		summarizeBy: none
+		sourceColumn: Compound
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Number of laps completed on the current tyre set at this lap.
+	column TyreLife
+		dataType: double
+		lineageTag: 7e4a932e-29c4-4230-87ff-588bb2d1a7a3
+		sourceLineageTag: TyreLife
+		summarizeBy: sum
+		sourceColumn: TyreLife
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Indicates whether the tyre set was brand new for this stint.
+	column FreshTyre
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1669774c-acc2-4d9c-8373-636cd518b86a
+		sourceLineageTag: FreshTyre
+		summarizeBy: none
+		sourceColumn: FreshTyre
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver's position at the end of the lap.
+	column Position
+		dataType: double
+		lineageTag: 78e41681-4f31-46ad-ba3a-580b257dde90
+		sourceLineageTag: Position
+		summarizeBy: sum
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Track status code reported by race control at this time.
+	column TrackStatus
+		dataType: int64
+		formatString: 0
+		lineageTag: ae166945-660d-4603-a254-a89fb180b281
+		sourceLineageTag: TrackStatus
+		summarizeBy: sum
+		sourceColumn: TrackStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Indicates whether this lap is the driver's personal best in the session.
+	column IsPersonalBest
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a8cb5926-c4dc-4daf-819d-98f7b109ca56
+		sourceLineageTag: IsPersonalBest
+		summarizeBy: none
+		sourceColumn: IsPersonalBest
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Recorded lap time in seconds for this lap.
+	column LapTimeSec
+		dataType: double
+		lineageTag: 97eb290e-c7ae-4515-8524-9a926d248d2b
+		sourceLineageTag: LapTimeSec
+		summarizeBy: sum
+		sourceColumn: LapTimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Sector 1 time in seconds for this lap.
+	column Sector1TimeSec
+		dataType: double
+		lineageTag: baa2ee92-40a9-44e0-81c1-c72bd8c72197
+		sourceLineageTag: Sector1TimeSec
+		summarizeBy: sum
+		sourceColumn: Sector1TimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Sector 2 time in seconds for this lap.
+	column Sector2TimeSec
+		dataType: double
+		lineageTag: de995e38-afde-4eed-a42e-c64388eca8a4
+		sourceLineageTag: Sector2TimeSec
+		summarizeBy: sum
+		sourceColumn: Sector2TimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Sector 3 time in seconds for this lap.
+	column Sector3TimeSec
+		dataType: double
+		lineageTag: ad7204f3-7fb8-4c4d-acd6-9cf45bae7761
+		sourceLineageTag: Sector3TimeSec
+		summarizeBy: sum
+		sourceColumn: Sector3TimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Elapsed session time in seconds at pit exit for this lap.
+	column PitOutTimeSec
+		dataType: double
+		lineageTag: 8e6cbec4-298a-4224-a6a9-7b921b04414f
+		sourceLineageTag: PitOutTimeSec
+		summarizeBy: sum
+		sourceColumn: PitOutTimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Elapsed session time in seconds at pit entry for this lap.
+	column PitInTimeSec
+		dataType: double
+		lineageTag: a059ba3a-4e67-4597-b586-be5958a23829
+		sourceLineageTag: PitInTimeSec
+		summarizeBy: sum
+		sourceColumn: PitInTimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Elapsed session time in seconds at the end of the lap.
+	column TimeSec
+		dataType: double
+		lineageTag: 52d74f21-6849-4bd5-ad14-fab1241ff8e3
+		sourceLineageTag: TimeSec
+		summarizeBy: sum
+		sourceColumn: TimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Speed at the first intermediate timing point for this lap.
+	column SpeedI1
+		dataType: double
+		lineageTag: 140800b6-4a69-4081-897d-4607e09f78e5
+		sourceLineageTag: SpeedI1
+		summarizeBy: sum
+		sourceColumn: SpeedI1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Speed at the second intermediate timing point for this lap.
+	column SpeedI2
+		dataType: double
+		lineageTag: ea7035c4-3257-4d91-b6c9-aef171286b11
+		sourceLineageTag: SpeedI2
+		summarizeBy: sum
+		sourceColumn: SpeedI2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Speed recorded at the finish line for this lap.
+	column SpeedFL
+		dataType: double
+		lineageTag: 82ca21d9-427c-44d2-81fd-26be4e27f511
+		sourceLineageTag: SpeedFL
+		summarizeBy: sum
+		sourceColumn: SpeedFL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Main straight-line speed for this lap.
+	column SpeedST
+		dataType: double
+		lineageTag: 13f31f8c-e101-46c4-83ce-870168a5604e
+		sourceLineageTag: SpeedST
+		summarizeBy: sum
+		sourceColumn: SpeedST
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_laps = entity
+		mode: directLake
+		source
+			entityName: fact_laps
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

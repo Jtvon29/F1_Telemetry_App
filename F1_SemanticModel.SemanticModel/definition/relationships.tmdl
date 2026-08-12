@@ -1,0 +1,84 @@
+relationship 2f7be6d7-fd5a-468c-8542-53a25c19ae7e
+	fromColumn: fact_results_race.Abbreviation
+	toColumn: dim_drivers.Driver
+
+relationship 87d3b6d9-ad16-4ca6-95c5-bdf006b162b8
+	fromColumn: fact_pitstops.Driver
+	toColumn: dim_drivers.Driver
+
+relationship b832a66c-838d-4d7c-8b3e-598b9a1b2848
+	fromColumn: fact_results_quali.Abbreviation
+	toColumn: dim_drivers.Driver
+
+relationship fact_laps_to_dim_races_Round
+	fromColumn: fact_laps.Round
+	toColumn: dim_races.Round
+
+relationship fact_weather_to_dim_races_Round
+	fromColumn: fact_weather.Round
+	toColumn: dim_races.Round
+
+relationship fact_results_race_to_dim_races_Round
+	fromColumn: fact_results_race.Round
+	toColumn: dim_races.Round
+
+relationship fact_pitstops_to_dim_races_Round
+	fromColumn: fact_pitstops.Round
+	toColumn: dim_races.Round
+
+relationship fact_standings_to_dim_races_Round
+	fromColumn: fact_standings.Round
+	toColumn: dim_races.Round
+
+relationship fact_telemetry_to_dim_races_Round
+	fromColumn: fact_telemetry.Round
+	toColumn: dim_races.Round
+
+relationship fact_results_quali_to_dim_races_Round
+	fromColumn: fact_results_quali.Round
+	toColumn: dim_races.Round
+
+relationship fact_laps_to_dim_drivers_Driver
+	fromColumn: fact_laps.Driver
+	toColumn: dim_drivers.Driver
+
+relationship fact_standings_to_dim_drivers_Driver
+	fromColumn: fact_standings.Driver
+	toColumn: dim_drivers.Driver
+
+relationship fact_telemetry_to_dim_drivers_Driver
+	fromColumn: fact_telemetry.Driver
+	toColumn: dim_drivers.Driver
+
+relationship fact_laps_to_dim_teams_Team
+	fromColumn: fact_laps.Team
+	toColumn: dim_teams.Team
+
+relationship fact_pitstops_to_dim_teams_Team
+	fromColumn: fact_pitstops.Team
+	toColumn: dim_teams.Team
+
+relationship fact_standings_to_dim_teams_Team
+	fromColumn: fact_standings.Team
+	toColumn: dim_teams.Team
+
+relationship fact_telemetry_to_dim_teams_Team
+	fromColumn: fact_telemetry.Team
+	toColumn: dim_teams.Team
+
+relationship fact_results_race_to_dim_teams_TeamName
+	fromColumn: fact_results_race.TeamName
+	toColumn: dim_teams.Team
+
+relationship fact_results_quali_to_dim_teams_TeamName
+	fromColumn: fact_results_quali.TeamName
+	toColumn: dim_teams.Team
+
+relationship fact_laps_to_dim_compounds_Compound
+	fromColumn: fact_laps.Compound
+	toColumn: dim_compounds.Compound
+
+relationship fact_pitstops_to_dim_compounds_NewCompound
+	fromColumn: fact_pitstops.NewCompound
+	toColumn: dim_compounds.Compound
+
