@@ -1,0 +1,272 @@
+/// Qualifying and grid results per driver and session.
+table fact_results_quali
+	lineageTag: a331624a-ef09-4c32-964f-c18f3faa23f1
+	sourceLineageTag: [dbo].[fact_results_quali]
+
+	/// Car number assigned to the driver.
+	column DriverNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f9fc455-f0db-4f91-b21d-e501edef740c
+		sourceLineageTag: DriverNumber
+		summarizeBy: sum
+		sourceColumn: DriverNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver name as displayed in broadcast graphics.
+	column BroadcastName
+		dataType: string
+		lineageTag: d261e000-d12b-4164-b5e9-65ba9ae92d4c
+		sourceLineageTag: BroadcastName
+		summarizeBy: none
+		sourceColumn: BroadcastName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver three-letter abbreviation.
+	column Abbreviation
+		dataType: string
+		lineageTag: d29df493-77da-455d-9a4c-710f5d6d7aae
+		sourceLineageTag: Abbreviation
+		summarizeBy: none
+		sourceColumn: Abbreviation
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Unique identifier for the driver from the timing system.
+	column DriverId
+		dataType: string
+		lineageTag: 2de9f3fd-23f4-4803-b01e-caef1734178c
+		sourceLineageTag: DriverId
+		summarizeBy: none
+		sourceColumn: DriverId
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Team name associated with the driver in this qualifying session.
+	column TeamName
+		dataType: string
+		lineageTag: 0d1da730-8a51-4487-8539-35f91a554f11
+		sourceLineageTag: TeamName
+		summarizeBy: none
+		sourceColumn: TeamName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Color code associated with the team for visualization.
+	column TeamColor
+		dataType: string
+		lineageTag: 6261d0ce-3c78-4ad4-a96f-4f45183f3f70
+		sourceLineageTag: TeamColor
+		summarizeBy: none
+		sourceColumn: TeamColor
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Unique identifier for the team from the timing system.
+	column TeamId
+		dataType: string
+		lineageTag: 0d823cc7-596f-45bc-8ada-a1ca512c7925
+		sourceLineageTag: TeamId
+		summarizeBy: none
+		sourceColumn: TeamId
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver first name.
+	column FirstName
+		dataType: string
+		lineageTag: 69573f84-44e2-4d3d-a740-feaca1541ea7
+		sourceLineageTag: FirstName
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver last name.
+	column LastName
+		dataType: string
+		lineageTag: 1b181472-1ce1-4dba-a23b-8e2d5e17d8b6
+		sourceLineageTag: LastName
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver full name.
+	column FullName
+		dataType: string
+		lineageTag: 31fe1bc6-a0b8-4c4d-9866-f32d46bc5f8e
+		sourceLineageTag: FullName
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// URL for the driver headshot image.
+	column HeadshotUrl
+		dataType: string
+		lineageTag: d2e11bed-7de2-448e-9b8b-7a99ce628ce4
+		sourceLineageTag: HeadshotUrl
+		summarizeBy: none
+		sourceColumn: HeadshotUrl
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver country ISO code.
+	column CountryCode
+		dataType: string
+		lineageTag: 93028604-e093-4404-97e9-38faaab4cb90
+		sourceLineageTag: CountryCode
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Qualifying position for the session.
+	column Position
+		dataType: double
+		lineageTag: 833660b0-f07e-4013-b074-398fdd837250
+		sourceLineageTag: Position
+		summarizeBy: sum
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Classified qualifying position after any penalties.
+	column ClassifiedPosition
+		dataType: string
+		lineageTag: 2b0c7f71-a39d-4d29-896d-28d2801ebacd
+		sourceLineageTag: ClassifiedPosition
+		summarizeBy: none
+		sourceColumn: ClassifiedPosition
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Starting grid position derived from qualifying and penalties.
+	column GridPosition
+		dataType: string
+		lineageTag: e2db09f5-889c-4d4d-b3b6-cbc0592d571e
+		sourceLineageTag: GridPosition
+		summarizeBy: none
+		sourceColumn: GridPosition
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Status text for the qualifying result.
+	column Status
+		dataType: string
+		lineageTag: a1603a0b-833a-4882-8a34-dc3b7a0282c4
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Points awarded for this session, if applicable.
+	column Points
+		dataType: string
+		lineageTag: 55f6c39b-4244-4c23-94e2-350f402ef9fe
+		sourceLineageTag: Points
+		summarizeBy: none
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Number of laps completed in the qualifying session.
+	column Laps
+		dataType: string
+		lineageTag: 0ece9aab-8952-40b6-8fa8-588ca7cd22b0
+		sourceLineageTag: Laps
+		summarizeBy: none
+		sourceColumn: Laps
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Race round number in the championship season.
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: 7811385d-413c-4343-bd23-e137733eafb2
+		sourceLineageTag: Round
+		summarizeBy: sum
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grand Prix event name for this qualifying session.
+	column GrandPrix
+		dataType: string
+		lineageTag: 429c537e-2b26-47e4-aaba-25a0f37a70f8
+		sourceLineageTag: GrandPrix
+		summarizeBy: none
+		sourceColumn: GrandPrix
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Session type, for example Q1, Q2, Q3, or sprint shootout.
+	column SessionType
+		dataType: string
+		lineageTag: ea24305d-631a-4b92-89fa-84023c9802e7
+		sourceLineageTag: SessionType
+		summarizeBy: none
+		sourceColumn: SessionType
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Q1 lap time in seconds.
+	column Q1Sec
+		dataType: double
+		lineageTag: 00d10a2a-cc28-4188-8236-3e46301960a9
+		sourceLineageTag: Q1Sec
+		summarizeBy: sum
+		sourceColumn: Q1Sec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Q2 lap time in seconds.
+	column Q2Sec
+		dataType: double
+		lineageTag: 4e3aaf19-a890-45a8-9ca4-3d79ed1096c7
+		sourceLineageTag: Q2Sec
+		summarizeBy: sum
+		sourceColumn: Q2Sec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Q3 lap time in seconds.
+	column Q3Sec
+		dataType: double
+		lineageTag: 07bf1612-b2c3-4add-bc1e-b160307bd1e9
+		sourceLineageTag: Q3Sec
+		summarizeBy: sum
+		sourceColumn: Q3Sec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Overall session time or representative lap time in seconds.
+	column TimeSec
+		dataType: string
+		lineageTag: a761e325-0417-492b-9f0e-7ee0f0704510
+		sourceLineageTag: TimeSec
+		summarizeBy: none
+		sourceColumn: TimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_results_quali = entity
+		mode: directLake
+		source
+			entityName: fact_results_quali
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

@@ -1,0 +1,161 @@
+/// On-track car telemetry samples per driver and lap.
+table fact_telemetry
+	lineageTag: 63f61d77-a83e-4ee5-9b93-8f29778a5781
+	sourceLineageTag: [dbo].[fact_telemetry]
+
+	/// Race round number in the championship season.
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: cda6a125-d23b-41ba-ad02-f08c8ffd8181
+		sourceLineageTag: Round
+		summarizeBy: sum
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grand Prix event name for this telemetry sample.
+	column GrandPrix
+		dataType: string
+		lineageTag: 4aa55dcf-f79c-4deb-b9bf-dc96a5a07147
+		sourceLineageTag: GrandPrix
+		summarizeBy: none
+		sourceColumn: GrandPrix
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver short name for this telemetry sample.
+	column Driver
+		dataType: string
+		lineageTag: 0efdce36-00a8-4ac1-aac7-bd8df9d7e17d
+		sourceLineageTag: Driver
+		summarizeBy: none
+		sourceColumn: Driver
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Team name for this telemetry sample.
+	column Team
+		dataType: string
+		lineageTag: 7f729579-5ca6-4160-b51f-15c1e4d78a06
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Lap time in seconds for the lap containing this telemetry sample.
+	column LapTimeSec
+		dataType: double
+		lineageTag: c1885cf6-96ba-4e37-aeb0-7c89db3bbde7
+		sourceLineageTag: LapTimeSec
+		summarizeBy: sum
+		sourceColumn: LapTimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Elapsed session time in seconds for this telemetry sample.
+	column TimeSec
+		dataType: double
+		lineageTag: e91686f9-803c-4615-bfa0-f91f3ec7b6d8
+		sourceLineageTag: TimeSec
+		summarizeBy: sum
+		sourceColumn: TimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Distance travelled along the lap at this telemetry point.
+	column Distance
+		dataType: double
+		lineageTag: 8a264710-dc27-4fb4-9145-bee3ba7ebfee
+		sourceLineageTag: Distance
+		summarizeBy: sum
+		sourceColumn: Distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Car speed at this telemetry point.
+	column Speed
+		dataType: double
+		lineageTag: e6144c6c-d0e1-4d4d-a67c-757f5db01a4b
+		sourceLineageTag: Speed
+		summarizeBy: sum
+		sourceColumn: Speed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Throttle pedal application percentage at this telemetry point.
+	column Throttle
+		dataType: double
+		lineageTag: 90a82583-f47b-47de-a879-f20790dd775b
+		sourceLineageTag: Throttle
+		summarizeBy: sum
+		sourceColumn: Throttle
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Brake application level at this telemetry point.
+	column Brake
+		dataType: double
+		lineageTag: 12172191-a3bc-43e8-a2a9-b279d1693376
+		sourceLineageTag: Brake
+		summarizeBy: sum
+		sourceColumn: Brake
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Selected gear at this telemetry point.
+	column nGear
+		dataType: double
+		lineageTag: 492c76ee-e356-4ee8-b21e-0c7ee511fde6
+		sourceLineageTag: nGear
+		summarizeBy: sum
+		sourceColumn: nGear
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Engine speed in revolutions per minute at this telemetry point.
+	column RPM
+		dataType: double
+		lineageTag: 2e49f074-cb53-4489-9c89-96751964c9ce
+		sourceLineageTag: RPM
+		summarizeBy: sum
+		sourceColumn: RPM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// DRS state or status value at this telemetry point.
+	column DRS
+		dataType: double
+		lineageTag: 23f56a66-8c44-4d8d-a8c0-4adb4cbaa363
+		sourceLineageTag: DRS
+		summarizeBy: sum
+		sourceColumn: DRS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_telemetry = entity
+		mode: directLake
+		source
+			entityName: fact_telemetry
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

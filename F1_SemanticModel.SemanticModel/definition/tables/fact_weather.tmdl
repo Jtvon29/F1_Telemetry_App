@@ -1,0 +1,127 @@
+/// Weather conditions sampled during race weekends by time.
+table fact_weather
+	lineageTag: 5765fd58-7392-4418-aa2d-67b1dc935f0c
+	sourceLineageTag: [dbo].[fact_weather]
+
+	/// Ambient air temperature at the circuit at the recorded time.
+	column AirTemp
+		dataType: double
+		lineageTag: 93c4dc7b-e9aa-4685-a1cd-2dd3580d6f34
+		sourceLineageTag: AirTemp
+		summarizeBy: sum
+		sourceColumn: AirTemp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Relative humidity percentage at the circuit at the recorded time.
+	column Humidity
+		dataType: double
+		lineageTag: 7695978c-9876-44e3-9fa0-0f809d909194
+		sourceLineageTag: Humidity
+		summarizeBy: sum
+		sourceColumn: Humidity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Atmospheric pressure at the circuit at the recorded time.
+	column Pressure
+		dataType: double
+		lineageTag: f921881d-3f64-46f1-9f04-ce69742faefc
+		sourceLineageTag: Pressure
+		summarizeBy: sum
+		sourceColumn: Pressure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Indicates whether rainfall was reported at the recorded time.
+	column Rainfall
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8c2968af-b23d-4a28-9614-acfa7844a0de
+		sourceLineageTag: Rainfall
+		summarizeBy: none
+		sourceColumn: Rainfall
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Track surface temperature at the recorded time.
+	column TrackTemp
+		dataType: double
+		lineageTag: 1408d582-6508-4c68-ade0-b583a6c9afed
+		sourceLineageTag: TrackTemp
+		summarizeBy: sum
+		sourceColumn: TrackTemp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Wind direction in degrees at the recorded time.
+	column WindDirection
+		dataType: int64
+		formatString: 0
+		lineageTag: 44531842-9c90-4e38-8cff-6471cf46cd24
+		sourceLineageTag: WindDirection
+		summarizeBy: sum
+		sourceColumn: WindDirection
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Wind speed at the recorded time.
+	column WindSpeed
+		dataType: double
+		lineageTag: 9b9a4ea5-8deb-40eb-9408-343f54c55bcb
+		sourceLineageTag: WindSpeed
+		summarizeBy: sum
+		sourceColumn: WindSpeed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Race round number in the championship season for this weather reading.
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bb9c0cc-b371-4ba6-b9c5-5ea112b593d6
+		sourceLineageTag: Round
+		summarizeBy: sum
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grand Prix event name for this weather reading.
+	column GrandPrix
+		dataType: string
+		lineageTag: c0559a20-89b8-4c5e-99f2-605b0c91952d
+		sourceLineageTag: GrandPrix
+		summarizeBy: none
+		sourceColumn: GrandPrix
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Elapsed session time in seconds when the weather sample was taken.
+	column TimeSec
+		dataType: double
+		lineageTag: 3c34c3d2-9703-429e-8ae2-935b25035a1d
+		sourceLineageTag: TimeSec
+		summarizeBy: sum
+		sourceColumn: TimeSec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_weather = entity
+		mode: directLake
+		source
+			entityName: fact_weather
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

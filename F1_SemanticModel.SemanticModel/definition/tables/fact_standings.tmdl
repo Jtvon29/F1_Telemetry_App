@@ -1,0 +1,101 @@
+/// Championship standings per round for drivers and constructors.
+table fact_standings
+	lineageTag: 88228554-6918-43c3-9e36-043e424adff2
+	sourceLineageTag: [dbo].[fact_standings]
+
+	/// Race round number in the championship season.
+	column Round
+		dataType: int64
+		formatString: 0
+		lineageTag: fe686648-05fb-444c-90f7-1d04e0e4142f
+		sourceLineageTag: Round
+		summarizeBy: sum
+		sourceColumn: Round
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Grand Prix event name associated with this standings snapshot.
+	column GrandPrix
+		dataType: string
+		lineageTag: c0a7af27-1b34-4d29-aa5e-3569117dafe1
+		sourceLineageTag: GrandPrix
+		summarizeBy: none
+		sourceColumn: GrandPrix
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Driver short name for this standings entry.
+	column Driver
+		dataType: string
+		lineageTag: 16ce86ba-4cd2-4f75-bfc2-1cdaaf92f3e8
+		sourceLineageTag: Driver
+		summarizeBy: none
+		sourceColumn: Driver
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Team name associated with this standings entry.
+	column Team
+		dataType: string
+		lineageTag: f6196bfc-df88-4e2d-afcb-e5260e31e481
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Points scored in this round for the driver or constructor.
+	column Points
+		dataType: double
+		lineageTag: 27d2b437-ddf6-4c26-95e6-98e8751e6607
+		sourceLineageTag: Points
+		summarizeBy: sum
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Cumulative championship points for the driver up to this round.
+	column DriverPointsCum
+		dataType: double
+		lineageTag: 482b73d6-e132-4369-963e-b3bd950daf31
+		sourceLineageTag: DriverPointsCum
+		summarizeBy: sum
+		sourceColumn: DriverPointsCum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Cumulative championship points for the constructor up to this round.
+	column ConstructorPointsCum
+		dataType: double
+		lineageTag: a3b5318a-4d84-4ed4-a904-eb6972b795d5
+		sourceLineageTag: ConstructorPointsCum
+		summarizeBy: sum
+		sourceColumn: ConstructorPointsCum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Championship position at this round for the driver or constructor.
+	column Position
+		dataType: double
+		lineageTag: 77d667bc-1bf0-4fc1-8298-196baf6d6855
+		sourceLineageTag: Position
+		summarizeBy: sum
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_standings = entity
+		mode: directLake
+		source
+			entityName: fact_standings
+			schemaName: dbo
+			expressionSource: 'DirectLake - F1_Lakehouse'
+

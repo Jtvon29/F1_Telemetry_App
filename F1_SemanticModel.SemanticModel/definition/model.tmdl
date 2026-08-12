@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectLake - F1_Lakehouse"]
+
+annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb","MCP-PBIModeling-Hosted"]
+
+ref table fact_laps
+ref table fact_weather
+ref table fact_results_race
+ref table fact_pitstops
+ref table fact_standings
+ref table fact_telemetry
+ref table fact_results_quali
+ref table dim_teams
+ref table dim_races
+ref table dim_compounds
+ref table dim_drivers
+
